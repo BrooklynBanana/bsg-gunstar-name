@@ -11,7 +11,7 @@
 > [!NOTE]
 > Unofficial fan mod, not affiliated with or endorsed by the developers or rights holders.
 
-**⬇️ Download the latest version:** [GitHub](https://github.com/BrooklynBanana/bsg-gunstar-name/releases/latest)
+**⬇️ Download the latest version:** [GitHub](https://github.com/BrooklynBanana/bsg-gunstar-name/releases/latest) or [Nexus Mods](https://www.nexusmods.com/battlestargalacticascatteredhopes/mods/8)
 
 ![The rename window over the fleet view](docs/images/rename-window.jpg)
 
