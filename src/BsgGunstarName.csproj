@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Optional and not in git: your own game path, see GamePath.props.example. -->
+  <Import Project="..\GamePath.props" Condition="Exists('..\GamePath.props')" />
+
+  <PropertyGroup>
+    <AssemblyName>BsgGunstarName</AssemblyName>
+    <RootNamespace>BsgGunstarName</RootNamespace>
+    <Version>0.1.0</Version>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>embedded</DebugType>
+    <!-- Keeps local folder names out of the debug info. -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\BattlestarGalacticaScatteredHopes</GamePath>
+    <ManagedPath>$(GamePath)\BattlestarGalacticaScatteredHopes_Data\Managed</ManagedPath>
+    <BepInExCore>$(GamePath)\BepInEx\core</BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference the game's own assemblies, but never copy them to the output. -->
+    <Reference Include="$(BepInExCore)\BepInEx.dll;$(BepInExCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\AltShift.*.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\UnityEngine*.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\UniTask.dll" Private="false" />
+    <Reference Include="$(ManagedPath)\Sirenix.OdinInspector.Attributes.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExCore)\BepInEx.dll')"
+           Text="No game with BepInEx found in '$(GamePath)'. Copy GamePath.props.example to GamePath.props and set your path." />
+  </Target>
+
+  <Target Name="DeployToGame" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GamePath)\BepInEx\plugins\$(AssemblyName)" />
+    <Message Importance="high" Text="Deployed $(AssemblyName) to the game." />
+  </Target>
+
+  <!-- dotnet build src -c Release -t:PackRelease writes the ZIP to the release folder. It is extracted into the game folder. -->
+  <Target Name="PackRelease" DependsOnTargets="Build">
+    <PropertyGroup>
+      <ReleaseFolder>$(MSBuildProjectDirectory)\..\release</ReleaseFolder>
+      <StagingFolder>$(MSBuildProjectDirectory)\obj\release</StagingFolder>
+      <StagedMod>$(StagingFolder)\BepInEx\plugins\$(AssemblyName)</StagedMod>
+    </PropertyGroup>
+    <RemoveDir Directories="$(StagingFolder)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(StagedMod)" />
+    <Copy SourceFiles="..\LICENSE" DestinationFiles="$(StagedMod)\LICENSE.txt" />
+    <MakeDir Directories="$(ReleaseFolder)" />
+    <ZipDirectory SourceDirectory="$(StagingFolder)" DestinationFile="$(ReleaseFolder)\$(AssemblyName)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>

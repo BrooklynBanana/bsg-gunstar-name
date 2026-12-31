@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+
+# Local game path
+/GamePath.props
+
+# Never commit files of the game or its decompiled code
+*.dll
+/decompiled/
+
+# Release archives
+*.zip
