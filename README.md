@@ -37,7 +37,7 @@ BepInEx\plugins\BsgGunstarName\BsgGunstarName.dll
 
 ## ✏️ Usage
 
-During a run, press <kbd>F2</kbd>. The game pauses and a window with the current name opens.
+During a run, press <kbd>F2</kbd>. The game pauses and a Colonial Fleet form with the current name opens.
 
 | Key | Action |
 | --- | --- |
@@ -102,7 +102,7 @@ Back up your saves before you install or update mods. They are in this folder:
 
 ## 📄 License
 
-Code and documentation: [MIT License](LICENSE). The screenshots show the game and are not covered by it. Apart from them, the repository contains no files of the game.
+Code and documentation: [MIT License](LICENSE). The screenshots show the game and are not covered by it. Apart from them, the repository contains no files of the game. The emblem and the paper of the rename window are loaded from your installed game while it runs.
 
 ## 🤖 AI Disclosure
 

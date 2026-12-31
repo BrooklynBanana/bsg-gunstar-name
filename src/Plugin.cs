@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace BsgGunstarName
 {
-    [BepInPlugin(Guid, "BSG Gunstar Name", "0.1.0")]
+    [BepInPlugin(Guid, "BSG Gunstar Name", "0.2.0")]
     public class Plugin : BaseUnityPlugin
     {
         public const string Guid = "dev.bsgsh.gunstarname";
