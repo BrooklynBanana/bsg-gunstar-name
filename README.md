@@ -90,6 +90,16 @@ dotnet build src -c Release
 
 This also copies the DLL into the game. If the game is not in the default Steam folder, copy `GamePath.props.example` to `GamePath.props` and set your path. Add `-t:PackRelease` to create the ZIP in the `release` folder.
 
+## ⚠️ Disclaimer
+
+Use this mod at your own risk. It is provided as is, without any warranty. To the extent permitted by law, the author is not liable for damaged or lost saves, crashes or any other damage caused by using it. The [license](LICENSE) has the full terms.
+
+Back up your saves before you install or update mods. They are in this folder:
+
+```
+%USERPROFILE%\AppData\LocalLow\Alt Shift\Battlestar Galactica Scattered Hopes\Saves
+```
+
 ## 📄 License
 
 Code and documentation: [MIT License](LICENSE). The screenshots show the game and are not covered by it. Apart from them, the repository contains no files of the game.
